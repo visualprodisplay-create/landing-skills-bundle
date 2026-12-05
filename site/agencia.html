@@ -283,6 +283,12 @@ footer .cta{max-width:520px;margin:30px auto 0}
   .mq{overflow-x:auto}
 }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1688185489760022');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1688185489760022&ev=PageView&noscript=1"/></noscript>
 </head>
 <body class="no-js">
 <div class="grain" aria-hidden="true"></div>
@@ -505,7 +511,7 @@ footer .cta{max-width:520px;margin:30px auto 0}
   var CHECKOUT_API = 'https://n8n.nodovirtual.tech/webhook/crear-pago-skills';
   var mdl=document.getElementById('mdl'), mf=document.getElementById('mdlf'),
       me=document.getElementById('mdle'), mg=document.getElementById('mdlgo'), last=null;
-  function openM(){last=document.activeElement;mdl.classList.add('open');me.textContent='';setTimeout(function(){document.getElementById('f-n').focus()},120)}
+  function openM(){if(window.fbq)fbq('track','InitiateCheckout');last=document.activeElement;mdl.classList.add('open');me.textContent='';setTimeout(function(){document.getElementById('f-n').focus()},120)}
   function closeM(){mdl.classList.remove('open');if(last)last.focus()}
   document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();openM()})});
   document.getElementById('mdlx').addEventListener('click',closeM);
@@ -517,6 +523,7 @@ footer .cta{max-width:520px;margin:30px auto 0}
     if(n.length<2){me.textContent='Escribe tu nombre.';return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){me.textContent='Revisa tu correo, parece incompleto.';return}
     if(e.toLowerCase()!==document.getElementById('f-e2').value.trim().toLowerCase()){me.textContent='Los dos correos no coinciden. Revísalos.';return}
+    if(window.fbq)fbq('track','Lead');
     me.textContent='';mg.disabled=true;mg.textContent='Preparando tu pago…';
     fetch(CHECKOUT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:n,email:e,web:document.getElementById('f-h').value})})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
