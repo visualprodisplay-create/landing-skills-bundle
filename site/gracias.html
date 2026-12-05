@@ -22,6 +22,12 @@ a{display:inline-block;margin-top:10px;color:#ffc872}
 .how li{margin:0 0 8px}
 .how small{display:block;margin-top:10px;font-size:13px;color:#a09cab}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1688185489760022');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1688185489760022&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <main class="box">
@@ -47,6 +53,8 @@ a{display:inline-block;margin-top:10px;color:#ffc872}
   if(s==='approved'){
     ic.textContent='🎉';h.textContent='¡Pago confirmado!';
     a.innerHTML='Te enviamos el enlace de descarga a tu correo. Puede tardar <b>1 o 2 minutos</b>.';
+    var pid=q.get('payment_id')||q.get('collection_id')||'';var k='mp-purchase-'+pid;
+    if(window.fbq&&pid&&!sessionStorage.getItem(k)){fbq('track','Purchase',{value:199,currency:'MXN'});sessionStorage.setItem(k,'1')}
     b.textContent='Si no lo ves, revisa Spam o Promociones.';how.hidden=false;
   }else if(s==='pending'||s==='in_process'){
     ic.textContent='⏳';h.textContent='Tu pago está pendiente';
