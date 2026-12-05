@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gracias · Claude Skills Ultimate Bundle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#07070d;color:#f4f1ec;font:400 16px/1.55 Inter,sans-serif;background-image:radial-gradient(60% 50% at 50% 0,rgba(255,122,61,.22),transparent)}
+.box{max-width:460px;width:100%;text-align:center;background:#0d0d16;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:36px 26px}
+.ic{font-size:54px;margin-bottom:6px}
+h1{font:800 30px/1.1 'Bricolage Grotesque',sans-serif;margin:0 0 12px}
+p{color:#a09cab;margin:0 0 12px}
+b{color:#f4f1ec}
+a{display:inline-block;margin-top:10px;color:#ffc872}
+.how{margin:22px 0 0;text-align:left;padding:18px 16px;border-radius:16px;background:rgba(255,122,61,.1);border:1px solid rgba(255,122,61,.55)}
+.how h2{font:800 20px/1.15 'Bricolage Grotesque',sans-serif;margin:0 0 10px;color:#ffc872}
+.how ol{margin:0;padding-left:22px;font-size:17px;line-height:1.45;color:#f4f1ec}
+.how li{margin:0 0 8px}
+.how small{display:block;margin-top:10px;font-size:13px;color:#a09cab}
+</style>
+</head>
+<body>
+<main class="box">
+  <div class="ic" id="ic">⏳</div>
+  <h1 id="h">Procesando tu pago…</h1>
+  <p id="p1"></p>
+  <p id="p2"></p>
+  <div class="how" id="how" hidden>
+    <h2>Cómo abrir tu carpeta</h2>
+    <ol>
+      <li>Revisa tu correo (y <b>Spam</b>): te llegará un aviso de <b>Google Drive</b> y un correo nuestro.</li>
+      <li>Abre la carpeta con <b>el mismo correo</b> que escribiste al comprar. Con otra cuenta no podrás entrar.</li>
+      <li>Si tu correo no es Gmail, Google te pedirá un código de verificación. Es normal.</li>
+    </ol>
+    <small>Licencia de uso personal. Prohibida la reventa o redistribución.</small>
+  </div>
+  <a href="/" id="back" hidden>Volver al inicio</a>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), s=(q.get('status')||q.get('collection_status')||'').toLowerCase();
+  var ic=document.getElementById('ic'),h=document.getElementById('h'),a=document.getElementById('p1'),b=document.getElementById('p2'),bk=document.getElementById('back'),how=document.getElementById('how');
+  if(s==='approved'){
+    ic.textContent='🎉';h.textContent='¡Pago confirmado!';
+    a.innerHTML='Te enviamos el enlace de descarga a tu correo. Puede tardar <b>1 o 2 minutos</b>.';
+    b.textContent='Si no lo ves, revisa Spam o Promociones.';how.hidden=false;
+  }else if(s==='pending'||s==='in_process'){
+    ic.textContent='⏳';h.textContent='Tu pago está pendiente';
+    a.textContent='En cuanto Mercado Pago lo confirme, recibirás el enlace en tu correo automáticamente.';
+    b.textContent='Los pagos en efectivo o transferencia pueden tardar un poco.';how.hidden=false;
+  }else if(s){
+    ic.textContent='⚠️';h.textContent='No se completó el pago';
+    a.textContent='No se hizo ningún cargo. Puedes intentarlo de nuevo cuando quieras.';
+    bk.hidden=false;
+  }else{
+    h.textContent='Gracias';a.textContent='Si ya pagaste, revisa tu correo. Recibirás el enlace en unos minutos.';
+  }
+})();
+</script>
+</body>
+</html>
